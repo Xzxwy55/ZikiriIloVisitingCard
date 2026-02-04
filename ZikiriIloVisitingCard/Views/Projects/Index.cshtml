@@ -1,0 +1,179 @@
+﻿@{
+    ViewData["Title"] = "Мои проекты";
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | Жумабаев Зикирилло</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --purple: #8A2BE2;
+            --purple-dark: #4B0082;
+            --white: #FFFFFF;
+            --dark: #0a0a0a;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--dark);
+            color: #E0E0E0;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--purple);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 30px;
+            border: 2px solid var(--purple);
+            border-radius: 25px;
+            transition: all 0.3s;
+            margin-bottom: 30px;
+        }
+
+            .back-btn:hover {
+                background: var(--purple);
+                color: var(--white);
+                transform: translateY(-3px);
+            }
+
+        .page-title {
+            font-size: 3rem;
+            color: var(--purple);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .page-subtitle {
+            color: var(--purple);
+            font-size: 1.2rem;
+            opacity: 0.8;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: #111111;
+            border-radius: 20px;
+            padding: 30px;
+            text-decoration: none;
+            color: #E0E0E0;
+            transition: all 0.3s;
+            border: 2px solid #2a2a2a;
+            text-align: center;
+        }
+
+            .project-card:hover {
+                transform: translateY(-10px);
+                border-color: var(--purple);
+                box-shadow: 0 20px 40px rgba(138, 43, 226, 0.2);
+                background: var(--purple);
+                color: var(--white);
+            }
+
+        .project-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #FF4444;
+        }
+
+        .project-card:hover .project-icon {
+            color: var(--white);
+        }
+
+        .project-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+
+        .project-desc {
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a asp-controller="Home" asp-action="Index" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Назад на визитку
+        </a>
+
+        <div class="header">
+            <h1 class="page-title"><i class="fas fa-code"></i> Мои проекты</h1>
+            <p class="page-subtitle">Все 8 проектов с описанием и ссылками</p>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Каждая ссылка ведет на отдельную страницу проекта -->
+            <a asp-controller="Projects" asp-action="Wresnling" target="_blank" class="project-card">
+                <i class="fas fa-wrestling project-icon"></i>
+                <div class="project-name">Wresnling</div>
+                <div class="project-desc">Спортивный портал</div>
+            </a>
+
+            <a asp-controller="Projects" asp-action="BootstrapLayout" target="_blank" class="project-card">
+                <i class="fab fa-bootstrap project-icon"></i>
+                <div class="project-name">Bootstrap Layout</div>
+                <div class="project-desc">Адаптивная верстка</div>
+            </a>
+
+            <a asp-controller="Projects" asp-action="LoremIpsum" target="_blank" class="project-card">
+                <i class="fas fa-font project-icon"></i>
+                <div class="project-name">LoremIpsum</div>
+                <div class="project-desc">Генератор текста</div>
+            </a>
+
+            <a asp-controller="Projects" asp-action="Aviasales" target="_blank" class="project-card">
+                <i class="fas fa-plane project-icon"></i>
+                <div class="project-name">Aviasales</div>
+                <div class="project-desc">Поиск авиабилетов</div>
+            </a>
+
+            <a asp-controller="Projects" asp-action="MathematicalFormulas" target="_blank" class="project-card">
+                <i class="fas fa-square-root-alt project-icon"></i>
+                <div class="project-name">Math Formulas</div>
+                <div class="project-desc">Математические формулы</div>
+            </a>
+
+            <a asp-controller="Projects" asp-action="Seasons" target="_blank" class="project-card">
+                <i class="fas fa-snowflake project-icon"></i>
+                <div class="project-name">Seasons</div>
+                <div class="project-desc">Времена года</div>
+            </a>
+
+            <a asp-controller="Projects" asp-action="Contents" target="_blank" class="project-card">
+                <i class="fas fa-folder project-icon"></i>
+                <div class="project-name">Contents</div>
+                <div class="project-desc">Управление контентом</div>
+            </a>
+
+            <a asp-controller="Projects" asp-action="ContactForm" target="_blank" class="project-card">
+                <i class="fas fa-envelope project-icon"></i>
+                <div class="project-name">Contact Form</div>
+                <div class="project-desc">Контактная форма</div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

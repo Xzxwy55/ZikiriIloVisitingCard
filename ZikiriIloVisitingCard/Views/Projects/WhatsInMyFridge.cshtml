@@ -1,0 +1,253 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>What do I have in my fridge?</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px;
+            margin: 0;
+        }
+
+        .fridge-wrapper {
+            background: rgba(255, 255, 255, 0.95);
+            width: fit-content;
+            margin: 0 auto;
+            max-width: 1100px;
+            padding: 40px;
+            text-align: center;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border: 3px solid #ffffff;
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            margin-bottom: 40px;
+            font-weight: bold;
+            color: #333;
+            font-size: 28px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Сетка Flexbox */
+        .flex-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+
+        /* Карточка продукта */
+        .product-card {
+            width: 180px;
+            height: 230px;
+            border: 3px solid #e0e0e0;
+            border-radius: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(145deg, #ffffff, #f5f5f5);
+            box-shadow: 8px 8px 16px #d9d9d9, -8px -8px 16px #ffffff;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .product-card:hover {
+                transform: translateY(-10px) scale(1.05);
+                border-color: #764ba2;
+                box-shadow: 0 15px 30px rgba(118, 75, 162, 0.3);
+            }
+
+                .product-card:hover .image-wrapper {
+                    transform: scale(1.1);
+                }
+
+                .product-card:hover .name {
+                    color: #764ba2;
+                    font-weight: 800;
+                }
+
+        .image-wrapper {
+            width: 150px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(145deg, #f0f0f0, #ffffff);
+            padding: 10px;
+            transition: transform 0.3s ease;
+            box-shadow: inset 4px 4px 8px #e0e0e0, inset -4px -4px 8px #ffffff;
+        }
+
+            .image-wrapper img {
+                max-width: 100%;
+                max-height: 100%;
+                border-radius: 15px;
+                object-fit: contain;
+                transition: transform 0.3s ease;
+            }
+
+        .product-card:hover .image-wrapper img {
+            transform: scale(1.15);
+        }
+
+        .name {
+            font-weight: 700;
+            font-size: 16px;
+            margin-top: auto;
+            color: #444;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-note {
+            font-weight: 800;
+            color: #764ba2;
+            margin-top: 25px;
+            font-size: 18px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            padding: 10px 20px;
+            background: rgba(118, 75, 162, 0.1);
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        hr {
+            border: 0;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #764ba2, transparent);
+            margin: 30px 0;
+        }
+
+        /* Кнопка назад */
+        .bottom-nav {
+            margin-top: 50px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 12px 35px;
+            background: linear-gradient(135deg, #764ba2, #667eea);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(118, 75, 162, 0.3);
+            border: 2px solid transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+            .btn-back:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 30px rgba(118, 75, 162, 0.4);
+                border-color: white;
+                background: linear-gradient(135deg, #667eea, #764ba2);
+            }
+    </style>
+</head>
+<body>
+
+    <div class="fridge-wrapper">
+        <h2>What do I have in my fridge?</h2>
+        <div class="flex-container">
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="~/images/pepper.png" alt="Pepper">
+                </div>
+                <div class="name">Pepper</div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="~/images/apple.png" alt="Apple">
+                </div>
+                <div class="name">Apple</div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="~/images/cheese.png" alt="Cheese">
+                </div>
+                <div class="name">Cheese</div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="~/images/corn.png" alt="Corn">
+                </div>
+                <div class="name">Corn</div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="~/images/mushroom.png" alt="Mushroom">
+                </div>
+                <div class="name">Mushroom</div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="~/images/garlic.png" alt="Garlic">
+                </div>
+                <div class="name">Garlic</div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="~/images/beef.png" alt="Beef">
+                </div>
+                <div class="name">Beef</div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="~/images/fish.png" alt="Fish">
+                </div>
+                <div class="name">Fish</div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="~/images/eggs.png" alt="Eggs">
+                </div>
+                <div class="name">Eggs</div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="~/images/coriander.png" alt="Coriander">
+                </div>
+                <div class="name">Coriander</div>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="footer-note">... that's all ...</div>
+
+        <div class="bottom-nav">
+            <a href="/Projects/Index" class="btn-back">Вернуться к проектам</a>
+        </div>
+    </div>
+
+</body>
+</html>

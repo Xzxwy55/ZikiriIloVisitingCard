@@ -1,0 +1,12 @@
+﻿using Microsoft.AspNetCore.Mvc;
+
+namespace ZikiriIloVisitingCard.wwwroot.css
+{
+    public class Site : Controller
+    {
+        public IActionResult Index()
+        {
+            return View();
+        }
+    }
+}
